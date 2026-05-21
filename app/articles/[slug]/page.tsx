@@ -1,15 +1,17 @@
 /**
- * /articles/[slug] — 記事詳細ページ（リダイレクト）
+ * /articles/[slug] — 記事詳細ページ（クライアントサイドリダイレクト）
  *
- * 各記事の canonical URL へ 301 リダイレクトします。
+ * 各記事の canonical URL へリダイレクトします。
  * - レビュー記事 → /products/{serviceSlug}
  * - その他の記事 → /{slug}（個別ページ）
  *
- * これにより /articles/{slug} というURLでも記事にアクセス可能になります。
+ * 注意: GitHub Pages 静的エクスポートでは server-side redirect() が
+ * 使用できないため、ClientRedirect コンポーネントを使用しています。
  */
 
-import { redirect, notFound } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import { getArticleBySlug, getAllArticleSlugs } from '@/data/articles'
+import { ClientRedirect } from '@/components/ClientRedirect'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -36,11 +38,9 @@ export default async function ArticleSlugPage({ params }: PageProps) {
     notFound()
   }
 
-  // レビュー記事 → /products/{serviceSlug} へリダイレクト
-  if (REVIEW_TO_PRODUCT[slug]) {
-    redirect(REVIEW_TO_PRODUCT[slug])
-  }
+  // リダイレクト先を決定
+  const target = REVIEW_TO_PRODUCT[slug] ?? `/${slug}`
 
-  // その他の記事 → /{slug} の個別ページへリダイレクト
-  redirect(`/${slug}`)
+  // クライアントサイドリダイレクト（静的エクスポート対応）
+  return <ClientRedirect to={target} />
 }

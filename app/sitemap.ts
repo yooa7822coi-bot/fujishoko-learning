@@ -4,6 +4,9 @@ import { getAllCategorySlugs } from '@/data/categories'
 import { getAllProductSlugs } from '@/data/products'
 import { siteConfig } from '@/data/site'
 
+// GitHub Pages 静的エクスポートに必要
+export const dynamic = 'force-static'
+
 /** レビュー以外の記事スラッグ（手動管理） */
 const ARTICLE_SLUGS = ['attendance-system', 'high-school-exam', 'adhd-learning']
 

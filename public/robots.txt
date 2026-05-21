@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://online-school-for-children.jp/sitemap.xml
+Host: https://online-school-for-children.jp
