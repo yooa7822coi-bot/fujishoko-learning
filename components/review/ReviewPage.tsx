@@ -102,10 +102,11 @@ const severityBadge = {
 
 const severityLabel = { high: '重要', medium: '注意', low: '軽微' } as const
 
-const serviceSlugMap: Record<string, string> = {
-  surara: 'surara-review',
-  'class-japan': 'class-japan-review',
-  ginga: 'ginga-review',
+/** 他サービスへの内部リンク (/products/[slug] の canonical URL を使用) */
+const serviceToProductPath: Record<string, string> = {
+  surara: '/products/surara',
+  'class-japan': '/products/class-japan',
+  ginga: '/products/ginga',
 }
 
 export function ReviewPage({ review }: ReviewPageProps) {
@@ -476,10 +477,10 @@ export function ReviewPage({ review }: ReviewPageProps) {
             {otherServices.map((s) => (
               <Link
                 key={s.id}
-                href={`/${serviceSlugMap[s.id] ?? s.id}`}
+                href={serviceToProductPath[s.id] ?? `/products/${s.id}`}
                 className="text-xs text-emerald-700 border border-emerald-300 bg-emerald-50 rounded-full px-3 py-1.5 hover:bg-emerald-100 transition-colors"
               >
-                {s.shortName}の詳細レビューを見る →
+                {s.shortName}の詳細を見る →
               </Link>
             ))}
             <Link

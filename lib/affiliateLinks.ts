@@ -1,22 +1,31 @@
 import type { ServiceId, CtaType } from '@/types/service'
 
 // ★ アフィリエイトURLをここ1箇所で集中管理
-// サイト公開後、ASPで発行したURLに差し替えてください
+// ASP審査が完了したら該当URLをASP発行URLに差し替えてください
 const AFFILIATE_URLS: Record<ServiceId, Record<CtaType, string>> = {
+  // ─── すらら ───────────────────────────────────────────────
+  // ASP審査中のため、現在は公式HPのトラッキングURLを使用
   surara: {
-    trial: '#surara-trial', // TODO: ASP発行URLに差し替え
-    document: '#surara-document',
-    contact: '#surara-contact',
+    trial:    'https://surala.jp/viability/pc/?ct_0fM565f0GG4b9d03=18.1.90.D5JBOd-ASZXHM4QW.365.D5JBOd-ASZXHM4QW.D5JBOd-ASZXHM4QW',
+    document: 'https://surala.jp/', // TODO: ASP審査完了後に差し替え
+    contact:  'https://surala.jp/', // TODO: ASP審査完了後に差し替え
   },
+
+  // ─── クラスジャパン小中学園 ──────────────────────────────
+  // もしも（moshimo）アフィリエイト: a_id=5578939
+  // ※ impressionピクセル: //i.moshimo.com/af/i/impression?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256
   'class-japan': {
-    trial: '#classjapan-trial',
-    document: '#classjapan-document',
-    contact: '#classjapan-contact',
+    trial:    'https://af.moshimo.com/af/c/click?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256',
+    document: 'https://af.moshimo.com/af/c/click?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256',
+    contact:  'https://af.moshimo.com/af/c/click?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256',
   },
+
+  // ─── 家庭教師の銀河 ──────────────────────────────────────
+  // ASP審査中のため、現在は公式HP URLを使用
   ginga: {
-    trial: '#ginga-trial',
-    document: '#ginga-document',
-    contact: '#ginga-contact',
+    trial:    'https://well-stone.info/', // TODO: ASP審査完了後にアフィリエイトURLに差し替え
+    document: 'https://well-stone.info/',
+    contact:  'https://well-stone.info/',
   },
 }
 

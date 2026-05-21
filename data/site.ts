@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     '不登校・登校しぶりの小学生・中学生向けに、すらら・クラスジャパン小中学園・家庭教師の銀河を出席扱い・発達特性・高校受験対策の観点で比較。料金・無料体験・特徴をわかりやすく解説。',
   url: 'https://online-school-for-children.jp',
-  ogImage: '/images/og/default.webp',
+  ogImage: '/og',  // app/og/route.ts で動的生成（next/og / Satori）
   lastConfirmedAt: '2025年5月',
   lastConfirmedDate: '2025-05-20',
   affiliateDisclosure:

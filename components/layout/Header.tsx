@@ -1,5 +1,12 @@
 import Link from 'next/link'
 
+const navLinks = [
+  { href: '/ranking', label: 'ランキング' },
+  { href: '/comparison', label: '比較表' },
+  { href: '/articles', label: '記事一覧' },
+  { href: '/about', label: '運営情報' },
+]
+
 export function Header() {
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
@@ -25,19 +32,19 @@ export function Header() {
         </Link>
 
         {/* PCナビ */}
-        <nav aria-label="メインナビゲーション" className="hidden md:flex items-center gap-5 text-sm text-gray-600">
-          <Link href="/ranking" className="hover:text-emerald-600 transition-colors">
-            ランキング
-          </Link>
-          <Link href="/comparison" className="hover:text-emerald-600 transition-colors">
-            比較表
-          </Link>
-          <a href="#select-guide" className="hover:text-emerald-600 transition-colors">
-            選び方
-          </a>
-          <a href="#faq" className="hover:text-emerald-600 transition-colors">
-            FAQ
-          </a>
+        <nav
+          aria-label="メインナビゲーション"
+          className="hidden md:flex items-center gap-5 text-sm text-gray-600"
+        >
+          {navLinks.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="hover:text-emerald-600 transition-colors"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
         {/* スマホ用CTAボタン */}

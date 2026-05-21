@@ -34,6 +34,7 @@ export function CtaButton({
       <a
         href={url}
         rel="nofollow noopener sponsored"
+        referrerPolicy="no-referrer-when-downgrade"
         target="_blank"
         data-service={serviceId}
         data-cta-type={type}
@@ -49,6 +50,7 @@ export function CtaButton({
     <a
       href={url}
       rel="nofollow noopener sponsored"
+      referrerPolicy="no-referrer-when-downgrade"
       target="_blank"
       data-service={serviceId}
       data-cta-type={type}

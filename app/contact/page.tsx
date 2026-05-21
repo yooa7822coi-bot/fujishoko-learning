@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
 }
 
-// ★ お問い合わせフォームのURL（Googleフォームなど）を設定してください
-const CONTACT_FORM_URL = 'https://forms.gle/XXXXXXXXXX' // TODO: 実際のURLに差し替え
+// お問い合わせフォーム（Google フォーム）
+const CONTACT_FORM_URL = 'https://forms.gle/dbzB2bFxbqv4eq2U8'
 
 const FAQ_ITEMS = [
   {
