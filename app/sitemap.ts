@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next'
 import { getAllReviewSlugs } from '@/data/reviews'
 import { getAllCategorySlugs } from '@/data/categories'
+import { getAllProductSlugs } from '@/data/products'
 import { siteConfig } from '@/data/site'
 
 /** レビュー以外の記事スラッグ（手動管理） */
 const ARTICLE_SLUGS = ['attendance-system', 'high-school-exam', 'adhd-learning']
+
+/** 静的ページのURL（about, privacy, disclaimer）*/
+const INFO_PAGES = ['about', 'privacy', 'disclaimer']
 
 /**
  * Next.js App Router の動的 sitemap.xml 生成
@@ -61,5 +65,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticPages, ...reviewPages, ...articlePages, ...categoryPages]
+  // ── /products/[slug] ページ ──
+  const productPages: MetadataRoute.Sitemap = getAllProductSlugs().map((slug) => ({
+    url: `${baseUrl}/products/${slug}`,
+    lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
+  // ── /articles 記事一覧ページ ──
+  const articlesListPage: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/articles`,
+      lastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    },
+  ]
+
+  // ── 運営情報ページ（about, privacy, disclaimer）──
+  const infoPages: MetadataRoute.Sitemap = INFO_PAGES.map((slug) => ({
+    url: `${baseUrl}/${slug}`,
+    lastModified,
+    changeFrequency: 'yearly' as const,
+    priority: 0.2,
+  }))
+
+  return [
+    ...staticPages,
+    ...reviewPages,
+    ...productPages,
+    ...articlePages,
+    ...articlesListPage,
+    ...categoryPages,
+    ...infoPages,
+  ]
 }
