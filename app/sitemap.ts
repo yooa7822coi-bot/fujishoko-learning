@@ -10,6 +10,9 @@ export const dynamic = 'force-static'
 /** レビュー以外の記事スラッグ（手動管理） */
 const ARTICLE_SLUGS = ['attendance-system', 'high-school-exam', 'adhd-learning']
 
+/** 書籍・特集ページ */
+const SPECIAL_PAGES = ['recommended-books']
+
 /** 静的ページのURL（about, privacy, disclaimer）*/
 const INFO_PAGES = ['about', 'privacy', 'disclaimer']
 
@@ -94,6 +97,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.2,
   }))
 
+  // ── 書籍・特集ページ ──
+  const specialPages: MetadataRoute.Sitemap = SPECIAL_PAGES.map((slug) => ({
+    url: `${baseUrl}/${slug}`,
+    lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   return [
     ...staticPages,
     ...reviewPages,
@@ -102,5 +113,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articlesListPage,
     ...categoryPages,
     ...infoPages,
+    ...specialPages,
   ]
 }
