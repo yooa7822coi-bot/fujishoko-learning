@@ -41,7 +41,7 @@ const BOOKS = [
     description:
       '不登校専門コーチが実践するコーチング手法を親御さん向けにわかりやすく解説。毎日たった3分の「安心・自信・自由」を与える対話で、子どもが自ら動き出すためのヒントが詰まっています。2,000家族以上を支援してきた著者ならではの具体的なアドバイスが学べる一冊です。',
     link: 'https://amzn.to/4v0urbk',
-    image: null,
+    image: 'https://m.media-amazon.com/images/I/71qVNCPQq6L._SL1110_.jpg',
     pickup: true,
   },
   {
