@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CtaButton } from '@/components/ui/CtaButton'
+import { ClassJapanBanner } from '@/components/ui/ClassJapanBanner'
 import { StickyCta } from '@/components/ui/StickyCta'
 import { Badge } from '@/components/ui/Badge'
 import { ScoreCircle } from '@/components/ui/ScoreCircle'
@@ -618,6 +619,13 @@ export function ReviewPage({ review }: ReviewPageProps) {
             </p>
           </div>
         </section>
+
+        {/* クラスジャパン バナー広告（詳細ページ） */}
+        {service.id === 'class-japan' && (
+          <div className="flex justify-center my-6">
+            <ClassJapanBanner type="square" />
+          </div>
+        )}
 
         {/* ========================================================== */}
         {/* 16. 関連記事                                                 */}

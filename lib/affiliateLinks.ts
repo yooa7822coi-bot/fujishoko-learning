@@ -12,12 +12,13 @@ const AFFILIATE_URLS: Record<ServiceId, Record<CtaType, string>> = {
   },
 
   // ─── クラスジャパン小中学園 ──────────────────────────────
-  // もしも（moshimo）アフィリエイト: a_id=5578939
-  // ※ impressionピクセル: //i.moshimo.com/af/i/impression?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256
+  // もしも（moshimo）アフィリエイト: a_id=5586149
+  // バナーリンク1 (480×54): pl_id=63257
+  // バナーリンク2 (300×250): pl_id=63256
   'class-japan': {
-    trial:    'https://af.moshimo.com/af/c/click?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256',
-    document: 'https://af.moshimo.com/af/c/click?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256',
-    contact:  'https://af.moshimo.com/af/c/click?a_id=5578939&p_id=4781&pc_id=12631&pl_id=63256',
+    trial:    'https://af.moshimo.com/af/c/click?a_id=5586149&p_id=4781&pc_id=12631&pl_id=63256',
+    document: 'https://af.moshimo.com/af/c/click?a_id=5586149&p_id=4781&pc_id=12631&pl_id=63256',
+    contact:  'https://af.moshimo.com/af/c/click?a_id=5586149&p_id=4781&pc_id=12631&pl_id=63256',
   },
 
   // ─── 家庭教師の銀河 ──────────────────────────────────────

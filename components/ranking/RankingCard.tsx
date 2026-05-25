@@ -1,4 +1,5 @@
 import { CtaButton } from '@/components/ui/CtaButton'
+import { ClassJapanBanner } from '@/components/ui/ClassJapanBanner'
 import { Badge } from '@/components/ui/Badge'
 import { ScoreBar } from '@/components/ui/ScoreBar'
 import { ScoreCircle } from '@/components/ui/ScoreCircle'
@@ -192,6 +193,11 @@ export function RankingCard({ service, rank }: RankingCardProps) {
             className={`${service.themeColor} border-current`}
           />
         </div>
+
+        {/* クラスジャパン バナー広告 */}
+        {service.id === 'class-japan' && (
+          <ClassJapanBanner type="horizontal" className="mt-3" />
+        )}
 
         {/* 公式リンク */}
         <p className="text-center mt-3">
