@@ -60,6 +60,17 @@ export function HeroSection() {
             出席扱い・発達特性・高校受験の観点から比較・紹介しています。
           </p>
 
+          {/* ヒーロー画像 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1623076189461-f7706b741c04?w=1200&auto=format&fit=crop&q=80"
+            alt="自宅でオンライン学習に取り組む子ども"
+            width={1200}
+            height={600}
+            className="w-full h-48 sm:h-64 object-cover rounded-2xl mb-8 shadow-md"
+            loading="eager"
+          />
+
           {/* 悩み別ナビカード */}
           <div className="mb-6">
             <p className="text-sm font-semibold text-gray-700 mb-3">お子さんの状況から選ぶ</p>

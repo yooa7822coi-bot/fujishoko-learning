@@ -120,6 +120,16 @@ export default function AttendanceSystemPage() {
           <article>
             {/* ヘッダー */}
             <header className="mb-8">
+              {/* アイキャッチ画像 */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://images.unsplash.com/photo-1525829528215-ffae12a76ac8?w=800&auto=format&fit=crop&q=80"
+                alt="自宅でタブレットを使って学ぶ子ども"
+                width={800}
+                height={450}
+                className="w-full h-52 sm:h-64 object-cover rounded-2xl mb-6 shadow-sm"
+                loading="eager"
+              />
               <div className="flex flex-wrap gap-2 mb-3">
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">悩み解決</span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">制度解説</span>

@@ -163,6 +163,17 @@ export default function AdhdLearningPage() {
             <p className="text-xs text-gray-400 mt-3">読了時間：約9分</p>
           </header>
 
+          {/* ヒーロー画像 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1637195141546-2469a5312504?w=800&auto=format&fit=crop&q=80"
+            alt="カラフルな環境で楽しく学ぶ子ども"
+            width={800}
+            height={450}
+            className="w-full h-52 sm:h-64 object-cover rounded-2xl mb-6 shadow-sm"
+            loading="eager"
+          />
+
           {/* リード：ADHDの子の学習の悩み */}
           <section className="mb-10">
             <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-purple-400">

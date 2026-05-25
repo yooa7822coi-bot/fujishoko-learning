@@ -112,6 +112,16 @@ export default function HighSchoolExamPage() {
 
           <article>
             <header className="mb-8">
+              {/* アイキャッチ画像 */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://images.unsplash.com/photo-1610484826625-ac2be7f1c8c1?w=800&auto=format&fit=crop&q=80"
+                alt="ヘッドホンをしてノートにメモを取りながら勉強する中学生"
+                width={800}
+                height={450}
+                className="w-full h-52 sm:h-64 object-cover rounded-2xl mb-6 shadow-sm"
+                loading="eager"
+              />
               <div className="flex flex-wrap gap-2 mb-3">
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">悩み解決</span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">進路・受験</span>

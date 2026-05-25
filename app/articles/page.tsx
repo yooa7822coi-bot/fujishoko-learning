@@ -164,34 +164,48 @@ export default function ArticlesPage() {
                       <Link
                         key={article.slug}
                         href={href}
-                        className="block bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-indigo-300 transition-all"
+                        className="block bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md hover:border-indigo-300 transition-all"
                       >
-                        <div className="flex flex-wrap gap-2 mb-2">
-                          <span
-                            className={`text-xs font-bold px-2 py-0.5 rounded ${templateInfo.color}`}
-                          >
-                            {templateInfo.label}
-                          </span>
-                          {article.tags?.slice(0, 2).map((tag) => (
+                        {/* サムネイル画像 */}
+                        {article.thumbnail && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={article.thumbnail}
+                            alt={article.title}
+                            width={800}
+                            height={450}
+                            className="w-full h-40 object-cover"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="p-5">
+                          <div className="flex flex-wrap gap-2 mb-2">
                             <span
-                              key={tag}
-                              className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded"
+                              className={`text-xs font-bold px-2 py-0.5 rounded ${templateInfo.color}`}
                             >
-                              #{tag}
+                              {templateInfo.label}
                             </span>
-                          ))}
-                        </div>
-                        <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1 leading-snug">
-                          {article.title}
-                        </h3>
-                        <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-                          {article.description}
-                        </p>
-                        <div className="mt-3 flex items-center gap-3 text-xs text-gray-400">
-                          {article.readingTimeMin && (
-                            <span>📖 約{article.readingTimeMin}分</span>
-                          )}
-                          <span>更新: {article.updatedAt}</span>
+                            {article.tags?.slice(0, 2).map((tag) => (
+                              <span
+                                key={tag}
+                                className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded"
+                              >
+                                #{tag}
+                              </span>
+                            ))}
+                          </div>
+                          <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1 leading-snug">
+                            {article.title}
+                          </h3>
+                          <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                            {article.description}
+                          </p>
+                          <div className="mt-3 flex items-center gap-3 text-xs text-gray-400">
+                            {article.readingTimeMin && (
+                              <span>📖 約{article.readingTimeMin}分</span>
+                            )}
+                            <span>更新: {article.updatedAt}</span>
+                          </div>
                         </div>
                       </Link>
                     )

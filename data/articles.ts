@@ -52,6 +52,7 @@ export const articles: Article[] = [
     templateType: 'solution',
     tags: ['出席扱い', '不登校', '文科省', '制度'],
     readingTimeMin: 8,
+    thumbnail: 'https://images.unsplash.com/photo-1525829528215-ffae12a76ac8?w=800&auto=format&fit=crop&q=80',
   },
   {
     slug: 'high-school-exam',
@@ -65,6 +66,7 @@ export const articles: Article[] = [
     templateType: 'solution',
     tags: ['高校受験', '不登校', '内申点', '通信制高校'],
     readingTimeMin: 9,
+    thumbnail: 'https://images.unsplash.com/photo-1610484826625-ac2be7f1c8c1?w=800&auto=format&fit=crop&q=80',
   },
   {
     slug: 'adhd-learning',
@@ -78,6 +80,7 @@ export const articles: Article[] = [
     templateType: 'guide',
     tags: ['ADHD', '発達障害', '不登校', '学習'],
     readingTimeMin: 9,
+    thumbnail: 'https://images.unsplash.com/photo-1637195141546-2469a5312504?w=800&auto=format&fit=crop&q=80',
   },
 ]
 
